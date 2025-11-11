@@ -1,0 +1,25 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+    <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg max-w-lg mx-auto mt-8 border-l-4 border-red-500">
+        <h2 class="text-2xl font-bold text-red-600 mb-4">Silinməni Təsdiqləyin</h2>
+        <p class="text-gray-700 mb-6">Əminsiniz ki, **"{{ book.title }}"** adlı kitabı kataloqdan silmək istəyirsiniz? Bu əməliyyat geri qaytarıla bilməz.</p>
+
+        <div class="p-4 bg-red-50 rounded-lg mb-6 border border-red-200">
+            <h3 class="text-lg font-semibold text-gray-800">{{ book.title }}</h3>
+            <p class="text-sm text-gray-600">Müəllif: {{ book.author }} | Qiymət: {{ book.price|floatformat:2 }} AZN</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="flex justify-end space-x-4">
+                <a href="{% url 'book_list' %}" class="text-gray-700 hover:text-gray-900 px-4 py-2 rounded-lg font-medium transition duration-150 border border-gray-300">
+                    Ləğv et
+                </a>
+                <button type="submit" class="bg-red-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-red-700 transition duration-150 shadow-md">
+                    Bəli, Sil!
+                </button>
+            </div>
+        </form>
+    </div>
+{% endblock content %}

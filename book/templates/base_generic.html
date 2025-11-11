@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Kitabxana İdarəetmə Sistemi{% endblock title %}</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles based on your previous design */
+        body {
+            background-color: #f3f4f6; /* Light gray background */
+            font-family: 'Inter', sans-serif;
+        }
+        .container {
+            max-width: 1200px;
+        }
+        .bg-primary { background-color: #4F46E5; }
+        .hover:bg-indigo-700:hover { background-color: #4338CA; }
+        .bg-accent { background-color: #10B981; }
+        
+        /* Global input styling for Django forms */
+        input[type="text"], input[type="number"], input[type="url"], textarea, select {
+            @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-150;
+        }
+        input[type="file"] {
+             @apply w-full py-2;
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <div id="app" class="min-h-screen p-4 sm:p-8">
+        <!-- Header (Navbar) -->
+        <header class="bg-white shadow-md rounded-lg mb-8 p-4">
+            <div class="container mx-auto flex justify-between items-center">
+                <h1 class="text-2xl sm:text-3xl font-bold text-primary">
+                    <a href="{% url 'book_list' %}">Kitabxana Kataloqu</a>
+                </h1>
+                <nav>
+                    <a href="{% url 'book_list' %}" class="text-secondary hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition duration-150">
+                        Kitablar
+                    </a>
+                    <a href="{% url 'create_book' %}" class="bg-accent text-white hover:bg-emerald-600 px-4 py-2 rounded-md text-sm font-medium transition duration-150 ml-2 shadow-md">
+                        Yeni Kitab
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content Area Block -->
+        <main class="container mx-auto">
+            {% block content %}
+            <!-- Individual templates will fill this block -->
+            {% endblock content %}
+        </main>
+
+        <!-- Footer (Optional) -->
+        <footer class="container mx-auto text-center text-gray-500 text-sm mt-12 pt-4 border-t border-gray-200">
+            &copy; 2025 Kitabxana İdarəetmə Sistemi | Tərəfindən Hazırlandı: Gemini
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{% extends "base_generic.html" %}
+{% load static %}
+
+{% block content %}
+    <div class="bg-white p-6 rounded-xl shadow-lg mt-8">
+        <div class="flex justify-between items-center mb-6 border-b pb-2">
+            <h2 class="text-3xl font-semibold text-gray-800">Kitab Siyahısı ({{ books|length }} kitab)</h2>
+            <a href="{% url 'create_book' %}" 
+               class="bg-accent text-white hover:bg-emerald-600 px-4 py-2 rounded-lg text-sm font-medium transition duration-150 shadow-md">
+                + Yeni Kitab Əlavə et
+            </a>
+        </div>
+
+        {% if books %}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {% for book in books %}
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 shadow-sm transition duration-200 hover:shadow-lg hover:translate-y-[-2px] flex flex-col">
+                        <!-- Image Section -->
+                        <img src="{{ book.image.url }}" onerror="this.onerror=null; this.src='{% static 'images/placeholder.jpg' %}';" alt="{{ book.title }}" 
+                            class="w-full h-56 object-cover mb-4 rounded-lg shadow-sm flex-shrink-0">
+                        
+                        <!-- Content -->
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-bold text-gray-800 line-clamp-2">{{ book.title }}</h3>
+                                <span class="text-primary font-semibold text-lg ml-2">{{ book.price|floatformat:2 }} AZN</span>
+                            </div>
+                            <p class="text-sm text-secondary mb-3">Müəllif: {{ book.author }}</p>
+                            
+                            <!-- Stock Status -->
+                            <div class="mb-4">
+                                <span class="px-3 py-1 text-xs font-semibold rounded-full 
+                                    {% if book.has_stock %}bg-accent text-white{% else %}bg-red-500 text-white{% endif %}">
+                                    {% if book.has_stock %}Stokda var{% else %}Stokda yoxdur{% endif %}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="flex space-x-3 mt-4 pt-4 border-t border-gray-100">
+                            <a href="{% url 'update_book' book.pk %}" class="flex-1 bg-yellow-500 text-white py-2 rounded-lg text-sm font-medium text-center hover:bg-yellow-600 transition duration-150">
+                                Redaktə et
+                            </a>
+                            <a href="{% url 'delete_book' book.pk %}" class="flex-1 bg-red-500 text-white py-2 rounded-lg text-sm font-medium text-center hover:bg-red-600 transition duration-150">
+                                Sil
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center text-xl text-gray-500 py-10">Kataloqda heç bir kitab tapılmadı. Zəhmət olmasa yeni kitab əlavə edin.</p>
+        {% endif %}
+    </div>
+{% endblock content %}
